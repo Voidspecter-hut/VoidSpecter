@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Modern Purple Tech</title>
+    <title>Modern Purple Tech - Animado</title>
     <style>
         /* Estilização CSS */
         :root {
@@ -12,6 +12,7 @@
             --deep-purple: #6a3093;
             --text-light: #e0e0e0;
             --glass: rgba(255, 255, 255, 0.05);
+            --glass-hover: rgba(164, 69, 237, 0.1);
         }
 
         * {
@@ -26,6 +27,32 @@
             background-attachment: fixed;
             color: var(--text-light);
             overflow-x: hidden;
+            position: relative; /* Necessário para as partículas */
+            cursor: none; /* Esconde o cursor padrão */
+        }
+
+        /* Cursor Personalizado */
+        .custom-cursor {
+            width: 25px;
+            height: 25px;
+            border-radius: 50%;
+            border: 2px solid var(--accent-purple);
+            position: fixed;
+            pointer-events: none; /* Garante que o cursor não interfira com cliques */
+            transform: translate(-50%, -50%);
+            transition: transform 0.1s ease-out, background-color 0.1s ease-out;
+            z-index: 9999;
+            mix-blend-mode: difference; /* Para que seja visível em qualquer fundo */
+        }
+
+        /* Partículas de Fundo */
+        .particles-js {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            z-index: -1; /* Fica atrás do conteúdo */
         }
 
         /* Navbar */
@@ -39,6 +66,10 @@
             position: fixed;
             width: 100%;
             z-index: 1000;
+            opacity: 0; /* Começa invisível para animação */
+            transform: translateY(-50px); /* Começa acima para animação */
+            animation: slideInFromTop 1s forwards;
+            animation-delay: 0.5s;
         }
 
         .logo {
@@ -60,9 +91,27 @@
             transition: 0.3s;
         }
 
-        .nav-links li:hover {
-            color: var(--accent-purple);
+        .nav-links li a {
+            color: var(--text-light);
+            text-decoration: none;
+            position: relative;
         }
+
+        .nav-links li a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 0;
+            background-color: var(--accent-purple);
+            transition: width 0.3s ease-out;
+        }
+
+        .nav-links li a:hover::after {
+            width: 100%;
+        }
+
 
         /* Hero Section */
         .hero {
@@ -78,7 +127,10 @@
         .hero h1 {
             font-size: 4rem;
             margin-bottom: 20px;
-            animation: fadeIn 1.5s ease-out;
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeIn 1.5s forwards;
+            animation-delay: 1.5s;
         }
 
         .hero p {
@@ -86,122 +138,18 @@
             max-width: 600px;
             margin-bottom: 30px;
             color: #bbb;
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeIn 1.5s forwards;
+            animation-delay: 2s;
         }
 
         .btn {
-            padding: 12px 30px;
-            background: var(--accent-purple);
+            padding: 15px 40px;
+            background: linear-gradient(to right, var(--accent-purple), #d4145a);
             color: white;
             border: none;
-            border-radius: 25px;
+            border-radius: 30px;
             font-weight: bold;
             cursor: pointer;
-            transition: transform 0.3s, box-shadow 0.3s;
-            text-transform: uppercase;
-        }
-
-        .btn:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 10px 20px rgba(164, 69, 237, 0.4);
-        }
-
-        /* Grid de Cards */
-        .container {
-            padding: 100px 10%;
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 30px;
-        }
-
-        .card {
-            background: var(--glass);
-            padding: 40px;
-            border-radius: 20px;
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            backdrop-filter: blur(5px);
-            transition: 0.4s;
-            text-align: center;
-        }
-
-        .card:hover {
-            border-color: var(--accent-purple);
-            background: rgba(164, 69, 237, 0.1);
-            transform: scale(1.05);
-        }
-
-        .card h3 {
-            margin-bottom: 15px;
-            color: var(--accent-purple);
-        }
-
-        /* Animações */
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(20px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-
-        /* Footer */
-        footer {
-            text-align: center;
-            padding: 40px;
-            font-size: 0.9rem;
-            border-top: 1px solid var(--glass);
-        }
-    </style>
-</head>
-<body>
-
-    <nav>
-        <div class="logo">PURPLE.IO</div>
-        <ul class="nav-links">
-            <li>Início</li>
-            <li>Recursos</li>
-            <li>Sobre</li>
-            <li>Contato</li>
-        </ul>
-    </nav>
-
-    <section class="hero">
-        <h1>O Futuro é <span style="color: var(--accent-purple);">Roxo</span></h1>
-        <p>Desenvolvemos interfaces modernas, rápidas e elegantes para elevar sua presença digital.</p>
-        <button class="btn" onclick="mostrarAlerta()">Saiba Mais</button>
-    </section>
-
-    <div class="container">
-        <div class="card">
-            <h3>Design Moderno</h3>
-            <p>Layouts baseados em tendências de Dark Mode e Glassmorphism.</p>
-        </div>
-        <div class="card">
-            <h3>Performance</h3>
-            <p>Otimizado para carregar instantaneamente em qualquer dispositivo.</p>
-        </div>
-        <div class="card">
-            <h3>Interatividade</h3>
-            <p>Experiência do usuário fluida com animações suaves.</p>
-        </div>
-    </div>
-
-    <footer>
-        &copy; 2024 Purple.IO - Todos os direitos reservados.
-    </footer>
-
-    <script>
-        function mostrarAlerta() {
-            alert('Bem-vindo ao tema Dark Purple! Este é um exemplo de interatividade básica.');
-        }
-
-        // Efeito de mudança de cor no scroll
-        window.onscroll = function() {
-            let nav = document.querySelector('nav');
-            if (window.pageYOffset > 50) {
-                nav.style.background = 'rgba(10, 5, 20, 0.95)';
-                nav.style.boxShadow = '0 5px 20px rgba(0,0,0,0.5)';
-            } else {
-                nav.style.background = 'rgba(0, 0, 0, 0.8)';
-                nav.style.boxShadow = 'none';
-            }
-        };
-    </script>
-</body>
-</html>
+            transition: transform 0.4s, box-shadow 0.4s, background 0.4s
